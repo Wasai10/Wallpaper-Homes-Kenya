@@ -1,24 +1,13 @@
 import React from 'react';
-import Header from './Header';
-import Hero from './Hero';
-import LatestProducts from './LatestProducts';
-import FeaturedProducts from './FeaturedProducts';
+import Navbar from '../layout/Navbar';
 import Footer from './Footer';
 
 const Layout = ({ children }) => {
   return (
     <div className="site-layout-wrapper d-flex flex-column min-vh-100 bg-white">
-      <Header />
+      <Navbar />
       <main className="flex-grow-1">
-        {children ? (
-          children
-        ) : (
-          <>
-            <Hero />
-            <LatestProducts />
-            <FeaturedProducts />
-          </>
-        )}
+        {children}
       </main>
       <Footer />
     </div>

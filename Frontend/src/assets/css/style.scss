@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Roboto:wght@400;500;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Roboto:wght@400;500;700&display=swap');
 
 // --- Brand Variables Matching Reference Design ---
 $primary-font: 'Plus Jakarta Sans', 'Roboto', sans-serif;
@@ -459,3 +459,483 @@ ul {
     border-color: $primary-green-dark;
   }
 }
+
+// ==========================================================================
+// PURE WEAR INSPIRED NAVBAR, ANNOUNCEMENT BAR & FULL-SCREEN HERO SECTION
+// ==========================================================================
+$purewear-dark: #1a1a1a;
+$purewear-dark-bar: #111111;
+$purewear-gold: #c9a24d;
+$purewear-gold-hover: #dfb75f;
+$purewear-white: #ffffff;
+$purewear-orange: #f97316;
+$purewear-font: 'Poppins', 'Inter', sans-serif;
+
+.purewear-page-wrapper {
+  font-family: $purewear-font;
+  background-color: #fafafa;
+  min-height: 100vh;
+}
+
+.purewear-header {
+  position: sticky;
+  top: 0;
+  z-index: 1050;
+  width: 100%;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.25);
+}
+
+// 1. ANNOUNCEMENT BAR (very top)
+.purewear-announcement-bar {
+  background-color: $purewear-dark-bar;
+  color: $purewear-white;
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-align: center;
+  padding: 8px 16px;
+  font-weight: 500;
+  width: 100%;
+}
+
+// 2. NAVBAR
+.purewear-navbar {
+  background-color: $purewear-dark;
+  border-bottom: 1px solid rgba($purewear-gold, 0.2);
+  position: relative;
+  z-index: 1050;
+  transition: all 0.3s ease;
+
+  .purewear-nav-container {
+    max-width: 1360px;
+    margin: 0 auto;
+    padding: 10px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  // Left: Logo & Brand Name
+  .purewear-brand {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    text-decoration: none;
+
+    .purewear-logo {
+      height: 50px;
+      width: auto;
+      object-fit: contain;
+      border-radius: 4px;
+    }
+
+    .purewear-brand-title {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: $purewear-white;
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+
+      @media (max-width: 576px) {
+        font-size: 1rem;
+      }
+    }
+  }
+
+  // Links: Soft, Textured, Patterned
+  .purewear-nav-menu {
+    display: flex;
+    align-items: center;
+
+    .purewear-nav-links {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+
+      .purewear-nav-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        color: rgba($purewear-white, 0.85);
+        font-size: 0.95rem;
+        font-weight: 500;
+        text-decoration: none;
+        padding: 6px 4px;
+        position: relative;
+        transition: color 0.25s ease;
+
+        .purewear-nav-icon {
+          font-size: 1rem;
+          color: $purewear-gold;
+          transition: transform 0.2s ease;
+        }
+
+        &:hover {
+          color: $purewear-gold;
+
+          .purewear-nav-icon {
+            transform: translateY(-2px);
+          }
+        }
+
+        &.active {
+          color: $purewear-gold;
+          font-weight: 600;
+
+          &::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background-color: $purewear-gold;
+            border-radius: 2px;
+          }
+        }
+      }
+
+      // Dropdown Item (Shop Wallpapers)
+      .purewear-dropdown-item-wrapper {
+        position: relative;
+
+        .purewear-dropdown-toggle {
+          background: none;
+          border: none;
+          font-family: inherit;
+          cursor: pointer;
+          display: inline-flex;
+          align-items: center;
+          gap: 6px;
+
+          .purewear-dropdown-arrow {
+            font-size: 0.7rem;
+            color: $purewear-gold;
+            transition: transform 0.25s ease;
+
+            &.rotated {
+              transform: rotate(180deg);
+            }
+          }
+        }
+
+        .purewear-dropdown-menu {
+          position: absolute;
+          top: calc(100% + 14px);
+          left: 0;
+          min-width: 230px;
+          background-color: $purewear-dark;
+          border: 1px solid rgba($purewear-gold, 0.35);
+          border-radius: 8px;
+          box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+          padding: 8px 0;
+          display: none;
+          flex-direction: column;
+          z-index: 1100;
+
+          &.show {
+            display: flex;
+          }
+
+          .purewear-dropdown-link {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: rgba($purewear-white, 0.85);
+            padding: 10px 18px;
+            font-size: 0.92rem;
+            font-weight: 500;
+            text-decoration: none;
+            transition: all 0.2s ease;
+
+            .purewear-nav-icon {
+              color: $purewear-gold;
+              font-size: 0.95rem;
+            }
+
+            &:hover {
+              background-color: rgba($purewear-gold, 0.12);
+              color: $purewear-gold;
+              padding-left: 22px;
+            }
+
+            &.active {
+              color: $purewear-gold;
+              font-weight: 600;
+              background-color: rgba($purewear-gold, 0.08);
+            }
+          }
+
+          .purewear-dropdown-divider {
+            height: 1px;
+            background-color: rgba($purewear-gold, 0.2);
+            margin: 6px 12px;
+          }
+        }
+      }
+    }
+  }
+
+  // Far Right: User & Cart Icons
+  .purewear-nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+
+    .purewear-action-icon {
+      color: $purewear-white;
+      font-size: 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      transition: color 0.2s ease;
+
+      &:hover {
+        color: $purewear-gold;
+      }
+    }
+
+    .purewear-cart-icon {
+      position: relative;
+
+      .purewear-cart-badge {
+        position: absolute;
+        top: -8px;
+        right: -10px;
+        background-color: $purewear-orange;
+        color: $purewear-white;
+        font-size: 0.7rem;
+        font-weight: 700;
+        width: 18px;
+        height: 18px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        line-height: 1;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+      }
+    }
+
+    // Hamburger on mobile
+    .purewear-hamburger {
+      display: none;
+      background: transparent;
+      border: none;
+      color: $purewear-white;
+      font-size: 1.35rem;
+      cursor: pointer;
+      padding: 4px;
+      line-height: 1;
+
+      &:hover {
+        color: $purewear-gold;
+      }
+    }
+  }
+
+  // Responsive Hamburger Menu
+  @media (max-width: 991px) {
+    .purewear-nav-container {
+      padding: 10px 16px;
+    }
+
+    .purewear-nav-actions .purewear-hamburger {
+      display: block;
+    }
+
+    .purewear-nav-menu {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+      background-color: $purewear-dark;
+      border-top: 1px solid rgba($purewear-gold, 0.2);
+      border-bottom: 2px solid $purewear-gold;
+      padding: 20px 24px;
+      display: none;
+      flex-direction: column;
+      align-items: flex-start;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+
+      &.active {
+        display: flex;
+      }
+
+      .purewear-nav-links {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 18px;
+        width: 100%;
+
+        li {
+          width: 100%;
+        }
+
+        .purewear-nav-link {
+          font-size: 1.05rem;
+          padding: 8px 0;
+          width: 100%;
+
+          &.active::after {
+            bottom: 0;
+          }
+        }
+
+        .purewear-dropdown-item-wrapper {
+          width: 100%;
+
+          .purewear-dropdown-toggle {
+            width: 100%;
+            justify-content: space-between;
+            padding: 8px 0;
+          }
+
+          .purewear-dropdown-menu {
+            position: static;
+            box-shadow: none;
+            border: none;
+            border-left: 2px solid $purewear-gold;
+            border-radius: 0;
+            background-color: rgba(0, 0, 0, 0.25);
+            margin: 6px 0 6px 12px;
+            padding: 4px 0;
+
+            .purewear-dropdown-link {
+              padding: 8px 14px;
+              font-size: 0.95rem;
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+// 3. HERO SECTION
+.purewear-hero {
+  position: relative;
+  width: 100%;
+  height: calc(100vh - 105px);
+  min-height: 520px;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  display: flex;
+  align-items: center;
+
+  .purewear-hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      to right,
+      rgba(0, 0, 0, 0.05) 0%,
+      rgba(0, 0, 0, 0.18) 45%,
+      rgba(0, 0, 0, 0.65) 100%
+    );
+    z-index: 1;
+
+    @media (max-width: 768px) {
+      background: rgba(0, 0, 0, 0.45);
+    }
+  }
+
+  .purewear-hero-container {
+    position: relative;
+    z-index: 2;
+    max-width: 1360px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 0 32px;
+    display: flex;
+    justify-content: flex-end; // Right aligned like reference
+
+    @media (max-width: 768px) {
+      justify-content: center;
+      padding: 0 20px;
+    }
+  }
+
+  .purewear-hero-content {
+    max-width: 580px;
+    text-align: right; // Right aligned headline
+    color: $purewear-white;
+
+    @media (max-width: 768px) {
+      text-align: center; // Centered on mobile
+      max-width: 100%;
+    }
+
+    .purewear-hero-headline {
+      font-size: 4rem;
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      margin-bottom: 16px;
+      color: $purewear-white;
+      text-shadow: 0 4px 24px rgba(0, 0, 0, 0.8), 0 1px 3px rgba(0, 0, 0, 0.9);
+
+      span {
+        display: block;
+      }
+
+      @media (max-width: 991px) {
+        font-size: 3rem;
+      }
+
+      @media (max-width: 576px) {
+        font-size: 2.2rem;
+      }
+    }
+
+    .purewear-hero-subline {
+      font-size: 1.25rem;
+      font-weight: 400;
+      color: #ffffff;
+      margin-bottom: 32px;
+      letter-spacing: 0.02em;
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.8);
+
+      @media (max-width: 576px) {
+        font-size: 1rem;
+        margin-bottom: 24px;
+      }
+    }
+
+    .purewear-hero-btn {
+      display: inline-block;
+      background-color: $purewear-gold;
+      color: #111111;
+      font-weight: 700;
+      font-size: 1.05rem;
+      padding: 14px 44px;
+      border-radius: 30px;
+      text-decoration: none;
+      letter-spacing: 0.03em;
+      box-shadow: 0 4px 15px rgba($purewear-gold, 0.4);
+      transition: all 0.25s ease;
+
+      &:hover {
+        background-color: $purewear-gold-hover;
+        color: #000000;
+        transform: translateY(-2px);
+        box-shadow: 0 6px 20px rgba($purewear-gold, 0.6);
+      }
+    }
+  }
+}
+
+.store-location-section {
+  scroll-margin-top: 110px;
+}
+
+.purewear-footer {
+  background-color: $purewear-dark;
+  border-top: 1px solid rgba($purewear-gold, 0.2);
+  margin-top: 60px;
+}
+

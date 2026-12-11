@@ -1,0 +1,121 @@
+// Frontend/src/assets/css/calculator.scss
+
+$gold: #c9a24d;
+$gold-hover: #dfb75f;
+$dark: #1a1a1a;
+$grey: #6b7280;
+$light-bg: #f8fafc;
+
+.calculator-page {
+  background-color: #fafafa;
+  min-height: 100vh;
+}
+
+.calculator-hero {
+  .badge.bg-gold-subtle {
+    background-color: rgba($gold, 0.15);
+    color: #8d6f28;
+  }
+}
+
+.text-gold {
+  color: $gold !important;
+}
+
+.step-number {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background-color: $dark;
+  color: #ffffff;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.selected-wp-pill {
+  background-color: rgba($gold, 0.08);
+  border: 1px solid rgba($gold, 0.25);
+}
+
+.wall-row {
+  transition: all 0.2s ease;
+  &:hover {
+    border-color: rgba($gold, 0.4);
+  }
+}
+
+.btn-gold {
+  background-color: $gold;
+  color: #111111;
+  border: none;
+  font-weight: 700;
+  transition: all 0.2s ease;
+
+  &:hover {
+    background-color: $gold-hover;
+    color: #000000;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba($gold, 0.35);
+  }
+
+  &:active {
+    transform: translateY(0);
+  }
+}
+
+// Modal Backdrop & Content
+.quotation-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(4px);
+  z-index: 1060;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+}
+
+.quotation-modal-content {
+  width: 100%;
+  max-width: 780px;
+  max-height: 90vh;
+  overflow-y: auto;
+  background: #ffffff;
+  animation: modalFadeIn 0.25s ease-out;
+}
+
+@keyframes modalFadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  .quotation-modal-content,
+  .quotation-modal-content * {
+    visibility: visible;
+  }
+  .quotation-modal-content {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    box-shadow: none !important;
+  }
+  .btn-close,
+  button {
+    display: none !important;
+  }
+}

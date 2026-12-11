@@ -10,29 +10,22 @@ const Footer = () => {
           {/* Brand Info */}
           <div className="col-12 col-md-4 col-lg-3">
             <div className="d-flex align-items-center gap-2 mb-3">
-              <svg width="32" height="32" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <path d="M19 4C19 4 23 4.5 24.5 8C26 11.5 23.5 14 20 14.5C18.5 12 18 8 19 4Z" fill="#10B981" />
-                <path d="M17 9C17 9 13.5 10 12.5 13C11.5 16 13.5 18 16 18C17 16 17.5 12.5 17 9Z" fill="#F97316" />
-                <path d="M8 12H28L25.5 23H10.5L8 12Z" stroke="#ffffff" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
-                <path d="M4 8H7.5L8 12" stroke="#ffffff" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
-                <circle cx="12" cy="27" r="2.2" fill="#ffffff" />
-                <circle cx="24" cy="27" r="2.2" fill="#ffffff" />
-              </svg>
-              <span className="brand-title fw-bold fs-4 text-white">Shopcart</span>
+              <span className="brand-title fw-bold fs-4 text-white">Wallpaper Homes Kenya</span>
             </div>
             <p className="footer-bio text-white-50 pe-lg-3 small">
-              Your one-stop destination for high-fidelity audio gear and stylish home decor. Quality delivered to your doorstep.
+              Kenya's premier destination for luxury, botanical floral, embossed textured, and high-end marble wallpapers. Quality delivered across Kenya.
             </p>
           </div>
 
           {/* Categories */}
           <div className="col-6 col-md-4 col-lg-3">
-            <h5 className="footer-title fw-bold mb-3 text-white">Categories</h5>
+            <h5 className="footer-title fw-bold mb-3 text-white">Collections</h5>
             <ul className="footer-links list-unstyled mb-0">
-              <li className="mb-2"><Link to="/shop" className="footer-link">Wireless Headphones</Link></li>
-              <li className="mb-2"><Link to="/shop" className="footer-link">Earbuds & Pods</Link></li>
-              <li className="mb-2"><Link to="/shop" className="footer-link">Noise Canceling</Link></li>
-              <li className="mb-2"><Link to="/shop" className="footer-link">Sports & Audio</Link></li>
+              <li className="mb-2"><Link to="/floral" className="footer-link">Floral Wallpapers</Link></li>
+              <li className="mb-2"><Link to="/textured" className="footer-link">Textured Wallpapers</Link></li>
+              <li className="mb-2"><Link to="/marble" className="footer-link">Luxury Marble</Link></li>
+              <li className="mb-2"><Link to="/soft" className="footer-link">Plain & Soft</Link></li>
+              <li className="mb-2"><Link to="/victorian" className="footer-link">Victorian & Luxury</Link></li>
             </ul>
           </div>
 
@@ -41,9 +34,11 @@ const Footer = () => {
             <h5 className="footer-title fw-bold mb-3 text-white">Quick Links</h5>
             <ul className="footer-links list-unstyled mb-0">
               <li className="mb-2"><Link to="/" className="footer-link">Home</Link></li>
-              <li className="mb-2"><Link to="/shop" className="footer-link">Shop Collection</Link></li>
-              <li className="mb-2"><Link to="/shop" className="footer-link">Deals & Offers</Link></li>
-              <li className="mb-2"><Link to="/shop" className="footer-link">Delivery Information</Link></li>
+              <li className="mb-2"><Link to="/shop" className="footer-link">All Wallpapers</Link></li>
+              <li className="mb-2"><Link to="/visualizer" className="footer-link">Wallpaper Visualizer</Link></li>
+              <li className="mb-2"><Link to="/calculator" className="footer-link">Roll Calculator & Quotation</Link></li>
+              <li className="mb-2"><Link to="/location" className="footer-link">Showroom Location & Map</Link></li>
+              <li className="mb-2"><Link to="/admin/login" className="footer-link text-white-50">Admin / Upload Portal</Link></li>
             </ul>
           </div>
 
@@ -52,13 +47,14 @@ const Footer = () => {
             <h5 className="footer-title fw-bold mb-3 text-white">Get In Touch</h5>
             <ul className="footer-links list-unstyled mb-0">
               <li className="mb-2 text-white-50">
-                <span className="text-white fw-medium">Phone: </span>+001234567890
+                <span className="text-white fw-medium">Location: </span>
+                <Link to="/location" className="text-white-50 text-decoration-underline">Westlands Commercial Center, Nairobi (View Map)</Link>
               </li>
               <li className="mb-2 text-white-50">
-                <span className="text-white fw-medium">Email: </span>support@shopcart.com
+                <span className="text-white fw-medium">Delivery: </span>Countrywide Across Kenya
               </li>
               <li className="mb-2 text-white-50">
-                <span className="text-white fw-medium">Location: </span>Nairobi, Kenya
+                <span className="text-white fw-medium">Phone: </span><a href="tel:+254700000000" className="text-white-50 text-decoration-none">+254 700 000 000</a>
               </li>
             </ul>
           </div>
@@ -74,8 +70,8 @@ const Footer = () => {
                 </svg>
               </div>
               <div>
-                <h6 className="fw-bold mb-0 text-white">Free Delivery</h6>
-                <small className="text-white-50">On all orders over $50</small>
+                <h6 className="fw-bold mb-0 text-white">Countrywide Delivery</h6>
+                <small className="text-white-50">Fast shipping across all 47 counties</small>
               </div>
             </div>
           </div>
@@ -89,8 +85,8 @@ const Footer = () => {
                 </svg>
               </div>
               <div>
-                <h6 className="fw-bold mb-0 text-white">Money Back Guarantee</h6>
-                <small className="text-white-50">30-day hassle-free returns</small>
+                <h6 className="fw-bold mb-0 text-white">Quality Guarantee</h6>
+                <small className="text-white-50">Washable, heavy-duty vinyl rolls</small>
               </div>
             </div>
           </div>
@@ -104,8 +100,8 @@ const Footer = () => {
                 </svg>
               </div>
               <div>
-                <h6 className="fw-bold mb-0 text-white">Secure Payments</h6>
-                <small className="text-white-50">100% encrypted & protected</small>
+                <h6 className="fw-bold mb-0 text-white">M-Pesa & Card Payments</h6>
+                <small className="text-white-50">Safe, seamless checkout in KSh</small>
               </div>
             </div>
           </div>
@@ -113,7 +109,7 @@ const Footer = () => {
 
         {/* Bottom Copyright */}
         <div className="text-center pt-3 text-white-50 small">
-          <p className="mb-0">&copy; {new Date().getFullYear()} Shopcart Inc. All Rights Reserved.</p>
+          <p className="mb-0">&copy; {new Date().getFullYear()} Wallpaper Homes Kenya. All Rights Reserved.</p>
         </div>
       </div>
     </footer>
