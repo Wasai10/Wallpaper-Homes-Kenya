@@ -1,194 +1,1819 @@
-// FILE 5: src/assets/css/visualizer.scss
+// Advanced Wallpaper Visualizer Styles – Wallpaper Homes Kenya
+// Preserves brand palette: Dark (#141414 / #1a1a1a) + Gold (#c9a24d) + Clean White Surfaces
 
 $gold: #c9a24d;
-$dark: #1a1a1a;
-$grey: #6b7280;
-$light-bg: #f3f4f6;
+$gold-hover: #dfb75f;
+$dark: #141414;
+$dark-soft: #1f1f1f;
+$text-dark: #111827;
+$text-muted: #6b7280;
+$border-color: #e5e7eb;
+$surface-bg: #f8f9fa;
+$white: #ffffff;
+$danger: #dc2626;
+$success: #0f5132;
 
 .visualizer-page {
   min-height: 100vh;
-  background-color: #fafafa;
+  background-color: $surface-bg;
+  display: flex;
+  flex-direction: column;
+  font-family: "Poppins", "Inter", sans-serif;
 }
 
-.visualizer {
-  max-width: 1200px;
+.vz-container {
+  max-width: 1360px;
+  width: 100%;
   margin: 0 auto;
-  padding: 2rem 1rem;
+  padding: 0 24px;
 
-  &__header {
-    margin-bottom: 2rem;
+  @media (max-width: 576px) {
+    padding: 0 14px;
+  }
+}
+
+.vz-main {
+  flex: 1;
+  padding-top: 28px;
+  padding-bottom: 56px;
+}
+
+.vz-hidden-input {
+  display: none;
+}
+
+// =========================================================================
+// HERO STUDIO BANNER & STEPPER
+// =========================================================================
+.vz-hero-banner {
+  background: linear-gradient(135deg, $dark 0%, #22201b 100%);
+  color: $white;
+  padding: 28px 0;
+  border-bottom: 2px solid rgba($gold, 0.35);
+
+  &__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    flex-wrap: wrap;
 
     h1 {
-      color: $dark;
-      font-size: 2.2rem;
+      font-size: clamp(1.65rem, 2.8vw, 2.3rem);
       font-weight: 800;
-      margin-bottom: 0.5rem;
+      margin: 4px 0 6px;
+      letter-spacing: -0.02em;
+      color: $white;
     }
 
     p {
-      color: $grey;
-      font-size: 1.05rem;
       margin: 0;
+      color: rgba($white, 0.78);
+      font-size: 0.96rem;
+      max-width: 600px;
+    }
+  }
+}
+
+.vz-eyebrow {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: $gold;
+}
+
+.vz-stepper {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  &__item {
+    display: flex;
+    align-items: center;
+  }
+
+  &__btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba($white, 0.06);
+    border: 1px solid rgba($white, 0.14);
+    border-radius: 999px;
+    padding: 7px 14px 7px 8px;
+    color: rgba($white, 0.65);
+    font-size: 0.84rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+
+    &:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    &:not(:disabled):hover {
+      border-color: rgba($gold, 0.6);
+      color: $white;
     }
   }
 
-  &__layout {
+  &__num {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: rgba($white, 0.15);
+    color: $white;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.78rem;
+    font-weight: 700;
+  }
+
+  &__line {
+    width: 18px;
+    height: 2px;
+    background: rgba($white, 0.2);
+
+    @media (max-width: 576px) {
+      width: 8px;
+    }
+  }
+
+  &__item.is-active {
+    .vz-stepper__btn {
+      background: rgba($gold, 0.18);
+      border-color: $gold;
+      color: $white;
+    }
+    .vz-stepper__num {
+      background: $gold;
+      color: $dark;
+    }
+  }
+
+  &__item.is-done {
+    .vz-stepper__btn {
+      border-color: rgba($gold, 0.45);
+      color: $gold;
+    }
+    .vz-stepper__num {
+      background: $gold;
+      color: $dark;
+    }
+  }
+
+  @media (max-width: 640px) {
+    width: 100%;
+    justify-content: space-between;
+
+    &__label {
+      font-size: 0.75rem;
+    }
+    &__btn {
+      padding: 6px 10px 6px 6px;
+    }
+  }
+}
+
+// =========================================================================
+// REUSABLE BUTTONS & ALERTS
+// =========================================================================
+.vz-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-weight: 600;
+  font-size: 0.92rem;
+  padding: 11px 20px;
+  border-radius: 999px;
+  border: 1.5px solid transparent;
+  cursor: pointer;
+  text-decoration: none;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none !important;
+  }
+
+  &--gold {
+    background-color: $gold;
+    color: $dark;
+    border-color: $gold;
+    font-weight: 700;
+
+    &:not(:disabled):hover {
+      background-color: $gold-hover;
+      border-color: $gold-hover;
+      color: #000000;
+      transform: translateY(-1px);
+    }
+  }
+
+  &--dark {
+    background-color: $dark;
+    color: $white;
+    border-color: $dark;
+
+    &:not(:disabled):hover {
+      background-color: #2b2b2b;
+      color: $gold;
+      transform: translateY(-1px);
+    }
+  }
+
+  &--outline-dark {
+    background-color: $white;
+    color: $text-dark;
+    border-color: #d1d5db;
+
+    &:not(:disabled):hover {
+      border-color: $dark;
+      background-color: #f3f4f6;
+      color: $dark;
+    }
+  }
+
+  &--subtle {
+    background-color: #f3f4f6;
+    color: $text-dark;
+    border-color: transparent;
+
+    &:not(:disabled):hover {
+      background-color: #e5e7eb;
+    }
+  }
+
+  &--danger-ghost {
+    background-color: #fef2f2;
+    color: $danger;
+    border-color: #fecaca;
+
+    &:hover {
+      background-color: #fee2e2;
+    }
+  }
+
+  &--sm {
+    padding: 7px 14px;
+    font-size: 0.83rem;
+  }
+
+  &--lg {
+    padding: 13px 24px;
+    font-size: 0.98rem;
+  }
+
+  &--full {
+    width: 100%;
+  }
+}
+
+.vz-alert {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px 16px;
+  border-radius: 12px;
+  font-size: 0.88rem;
+  line-height: 1.45;
+
+  svg {
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  &--error {
+    background-color: #fef2f2;
+    color: #991b1b;
+    border: 1px solid #fecaca;
+  }
+
+  &--success {
+    background-color: #ecfdf5;
+    color: #065f46;
+    border: 1px solid #a7f3d0;
+  }
+}
+
+.vz-empty-state {
+  text-align: center;
+  padding: 40px 20px;
+  background: $white;
+  border: 1px dashed #d1d5db;
+  border-radius: 14px;
+  color: $text-muted;
+
+  p {
+    margin: 0 0 12px;
+    font-size: 0.92rem;
+  }
+
+  &--compact {
+    padding: 24px 14px;
+  }
+}
+
+// =========================================================================
+// STEP 1: LANDING OPTION CARDS (SAMPLE ROOMS vs UPLOAD YOUR OWN)
+// =========================================================================
+.vz-option-cards {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+
+  @media (max-width: 900px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.vz-option-card {
+  background: $white;
+  border-radius: 20px;
+  overflow: hidden;
+  border: 2px solid $border-color;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.04);
+  display: flex;
+  flex-direction: column;
+  cursor: pointer;
+  transition: all 0.25s ease;
+
+  &:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 14px 32px rgba(0, 0, 0, 0.09);
+    border-color: rgba($gold, 0.65);
+  }
+
+  &.is-selected {
+    border-color: $gold;
+    box-shadow: 0 12px 30px rgba($gold, 0.18);
+  }
+
+  &__visual {
+    position: relative;
+    height: 220px;
+    overflow: hidden;
+    background: $dark;
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.4s ease;
+    }
+
+    &--upload img {
+      filter: brightness(0.85);
+    }
+  }
+
+  &:hover &__visual img {
+    transform: scale(1.03);
+  }
+
+  &__tag {
+    position: absolute;
+    top: 14px;
+    left: 14px;
+    background: rgba($dark, 0.85);
+    color: $white;
+    font-size: 0.74rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    padding: 5px 12px;
+    border-radius: 999px;
+    backdrop-filter: blur(6px);
+
+    &--gold {
+      background: $gold;
+      color: $dark;
+    }
+  }
+
+  &__content {
+    padding: 22px 24px 24px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    gap: 16px;
+  }
+
+  &__title-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+
+    h2 {
+      font-size: 1.3rem;
+      font-weight: 800;
+      margin: 0 0 4px;
+      color: $text-dark;
+    }
+
+    p {
+      margin: 0;
+      font-size: 0.9rem;
+      color: $text-muted;
+      line-height: 1.5;
+    }
+  }
+
+  &__icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: $dark;
+    color: $gold;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    flex-shrink: 0;
+
+    &--gold {
+      background: rgba($gold, 0.18);
+      color: #8f6d20;
+    }
+  }
+
+  &__mini-strip {
     display: grid;
-    grid-template-columns: 2fr 1fr;
-    gap: 1.5rem;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    margin-top: auto;
+
+    img {
+      width: 100%;
+      height: 54px;
+      object-fit: cover;
+      border-radius: 8px;
+      border: 1px solid $border-color;
+    }
+  }
+
+  &__bullets {
+    margin: auto 0 0;
+    padding: 0 0 0 18px;
+    list-style: disc;
+    color: #374151;
+    font-size: 0.86rem;
+
+    li {
+      margin-bottom: 4px;
+    }
+  }
+}
+
+.vz-expand-panel {
+  margin-top: 32px;
+  background: $white;
+  border-radius: 20px;
+  padding: 28px;
+  border: 1px solid $border-color;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.04);
+
+  @media (max-width: 576px) {
+    padding: 18px 14px;
+  }
+}
+
+// =========================================================================
+// SAMPLE ROOM LIBRARY
+// =========================================================================
+.vz-sample-library {
+  &__top {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-bottom: 22px;
+
+    h3 {
+      font-size: 1.35rem;
+      font-weight: 800;
+      margin: 0 0 4px;
+      color: $text-dark;
+    }
+
+    p {
+      margin: 0;
+      color: $text-muted;
+      font-size: 0.9rem;
+    }
+  }
+}
+
+.vz-filter-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.vz-filter-tab {
+  background: #f3f4f6;
+  border: 1px solid transparent;
+  color: #374151;
+  font-size: 0.83rem;
+  font-weight: 600;
+  padding: 7px 14px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+
+  &:hover {
+    background: #e5e7eb;
+    color: $dark;
+  }
+
+  &.active {
+    background: $dark;
+    color: $gold;
+    border-color: $dark;
+  }
+}
+
+.vz-room-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+
+  @media (max-width: 1120px) {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  @media (max-width: 800px) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  @media (max-width: 520px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.vz-room-card {
+  background: $white;
+  border: 2px solid $border-color;
+  border-radius: 16px;
+  padding: 0;
+  overflow: hidden;
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  transition: all 0.22s ease;
+
+  &:hover {
+    border-color: $gold;
+    transform: translateY(-3px);
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.08);
+  }
+
+  &.is-selected {
+    border-color: $gold;
+    box-shadow: 0 0 0 3px rgba($gold, 0.2);
+  }
+
+  &__image {
+    position: relative;
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    background: #e5e7eb;
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.35s ease;
+    }
+  }
+
+  &:hover &__image img {
+    transform: scale(1.04);
+  }
+
+  &__cat {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    background: rgba($dark, 0.8);
+    color: $white;
+    font-size: 0.72rem;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 999px;
+  }
+
+  &__selected-pill {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: $gold;
+    color: $dark;
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 999px;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  &__hover-cta {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba($dark, 0.78), rgba($dark, 0.1) 60%);
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    padding-bottom: 14px;
+    opacity: 0;
+    transition: opacity 0.25s ease;
+
+    span {
+      background: $gold;
+      color: $dark;
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 6px 14px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+  }
+
+  &:hover &__hover-cta {
+    opacity: 1;
+  }
+
+  &__body {
+    padding: 14px;
+    flex: 1;
+
+    h4 {
+      font-size: 0.98rem;
+      font-weight: 700;
+      margin: 0 0 5px;
+      color: $text-dark;
+    }
+
+    p {
+      margin: 0;
+      font-size: 0.8rem;
+      color: $text-muted;
+      line-height: 1.45;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+  }
+}
+
+// =========================================================================
+// CUSTOMER ROOM UPLOADER
+// =========================================================================
+.vz-uploader {
+  &__grid {
+    display: grid;
+    grid-template-columns: 1.45fr 1fr;
+    gap: 24px;
     align-items: start;
 
-    @media (max-width: 800px) {
+    @media (max-width: 860px) {
       grid-template-columns: 1fr;
     }
   }
 
-  &__preview {
-    background-color: $light-bg;
-    border-radius: 12px;
-    overflow: hidden;
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+  &__main {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+}
 
-    .room-canvas {
+.vz-dropzone {
+  border: 2px dashed #cbd5e1;
+  border-radius: 18px;
+  background: #fafafa;
+  padding: 44px 24px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+
+  &:hover,
+  &.is-dragging {
+    border-color: $gold;
+    background: rgba($gold, 0.06);
+  }
+
+  &__icon {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    background: rgba($gold, 0.16);
+    color: #9b7722;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.9rem;
+  }
+
+  h3 {
+    font-size: 1.15rem;
+    font-weight: 700;
+    margin: 0;
+    color: $text-dark;
+  }
+
+  p {
+    margin: 0;
+    font-size: 0.9rem;
+    color: $text-muted;
+  }
+
+  &__formats {
+    font-size: 0.78rem;
+    color: $text-muted;
+    margin-top: 4px;
+  }
+}
+
+.vz-upload-preview {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+
+  &__frame {
+    position: relative;
+    border-radius: 16px;
+    overflow: hidden;
+    border: 1px solid $border-color;
+    background: $dark;
+    max-height: 400px;
+
+    img {
       width: 100%;
-      height: auto;
+      max-height: 400px;
+      object-fit: contain;
       display: block;
-      cursor: crosshair;
     }
   }
 
-  &__controls {
-    background-color: #ffffff;
+  &__badge {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    background: #065f46;
+    color: $white;
+    font-size: 0.76rem;
+    font-weight: 700;
+    padding: 5px 12px;
+    border-radius: 999px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  &__meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    background: #f9fafb;
+    padding: 12px 14px;
     border-radius: 12px;
-    padding: 1.5rem;
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+    border: 1px solid $border-color;
 
-    .control-section {
-      margin-bottom: 1.5rem;
-
-      h3 {
-        font-size: 1.05rem;
-        font-weight: 700;
-        color: $dark;
-        margin-bottom: 0.75rem;
-      }
+    strong {
+      display: block;
+      font-size: 0.9rem;
+      color: $text-dark;
     }
 
-    .thumbs {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 0.5rem;
+    span {
+      font-size: 0.78rem;
+      color: $text-muted;
+    }
+  }
+
+  &__actions {
+    display: flex;
+    gap: 8px;
+  }
+}
+
+.vz-privacy-note {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.82rem;
+  color: #4b5563;
+  background: #f3f4f6;
+  padding: 10px 14px;
+  border-radius: 10px;
+
+  svg {
+    color: $gold;
+    flex-shrink: 0;
+  }
+}
+
+.vz-photo-tips {
+  background: #fdfbf6;
+  border: 1px solid rgba($gold, 0.35);
+  border-radius: 16px;
+  padding: 22px;
+
+  &__header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+
+    svg {
+      color: $gold;
+      font-size: 1.2rem;
     }
 
-    .thumb {
-      background: none;
-      border: 2px solid transparent;
-      border-radius: 8px;
-      padding: 4px;
-      cursor: pointer;
+    h4 {
+      margin: 0;
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: $text-dark;
+    }
+  }
+
+  &__intro {
+    font-size: 0.86rem;
+    color: $text-muted;
+    margin: 0 0 14px;
+  }
+
+  &__list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+
+    li {
       display: flex;
-      flex-direction: column;
-      align-items: center;
-      transition: all 0.2s ease;
+      align-items: flex-start;
+      gap: 9px;
+      font-size: 0.86rem;
+      color: #374151;
+      line-height: 1.45;
 
-      img {
-        width: 100%;
-        height: 70px;
-        object-fit: cover;
-        border-radius: 6px;
-      }
-
-      span {
-        font-size: 0.8rem;
-        font-weight: 500;
-        color: $dark;
-        margin-top: 4px;
-        text-align: center;
-        white-space: nowrap;
-        overflow: hidden;
-        text-overflow: ellipsis;
-        max-width: 100%;
-      }
-
-      &:hover {
-        border-color: rgba($gold, 0.5);
-      }
-
-      &.active {
-        border-color: $gold;
-        background-color: rgba($gold, 0.08);
+      svg {
+        color: $gold;
+        flex-shrink: 0;
+        margin-top: 3px;
       }
     }
+  }
+}
 
-    .scale-slider {
-      display: flex;
-      flex-direction: column;
-      gap: 0.5rem;
+// =========================================================================
+// TOOLBAR (SHARED BY STEP 2 & STEP 3)
+// =========================================================================
+.vz-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  background: $white;
+  padding: 12px 16px;
+  border-radius: 14px;
+  border: 1px solid $border-color;
+  margin-bottom: 18px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
 
-      input[type="range"] {
-        width: 100%;
-        accent-color: $gold;
-        cursor: pointer;
-      }
+  &__left,
+  &__right {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
 
-      .scale-value {
-        font-size: 0.85rem;
-        color: $grey;
-        font-weight: 500;
-      }
+  &__title {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 700;
+    font-size: 0.96rem;
+    color: $text-dark;
+
+    svg {
+      color: $gold;
+    }
+  }
+}
+
+.vz-corner-counter {
+  font-size: 0.85rem;
+  color: $text-muted;
+  background: #f3f4f6;
+  padding: 6px 12px;
+  border-radius: 999px;
+
+  strong {
+    color: $text-dark;
+  }
+}
+
+.vz-compare-switch {
+  display: inline-flex;
+  background: #f3f4f6;
+  padding: 4px;
+  border-radius: 999px;
+  gap: 2px;
+
+  button {
+    border: none;
+    background: transparent;
+    color: #4b5563;
+    font-size: 0.82rem;
+    font-weight: 600;
+    padding: 6px 13px;
+    border-radius: 999px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: all 0.2s ease;
+
+    &:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
     }
 
-    .selected {
-      display: flex;
-      flex-direction: column;
-      gap: 0.75rem;
-      margin-top: 1.5rem;
-      padding-top: 1.25rem;
-      border-top: 1px solid #e5e7eb;
+    &.active {
+      background: $dark;
+      color: $gold;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+    }
+  }
+}
 
-      &__info {
-        h4 {
-          font-size: 1.15rem;
-          font-weight: 700;
-          color: $dark;
-          margin-bottom: 0.2rem;
-        }
+// =========================================================================
+// STEP 2: WALL SELECTION LAYOUT
+// =========================================================================
+.vz-select-layout {
+  display: grid;
+  grid-template-columns: 1.8fr 1fr;
+  gap: 22px;
+  align-items: start;
 
-        .selected__category {
-          font-size: 0.85rem;
-          color: $grey;
-          margin-bottom: 0.4rem;
-        }
+  @media (max-width: 960px) {
+    grid-template-columns: 1fr;
+  }
+}
 
-        .selected__price {
-          font-size: 1.2rem;
-          font-weight: 800;
-          color: $gold;
-          margin: 0;
-        }
-      }
+.vz-select-panel {
+  background: $white;
+  border: 1px solid $border-color;
+  border-radius: 16px;
+  padding: 22px;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.04);
 
-      .btn-gold {
-        background-color: $gold;
-        color: $dark;
-        border: none;
-        padding: 0.8rem;
-        border-radius: 8px;
-        font-weight: 700;
-        font-size: 1rem;
-        cursor: pointer;
-        width: 100%;
-        transition: opacity 0.2s ease, transform 0.2s ease;
+  h3 {
+    font-size: 1.1rem;
+    font-weight: 800;
+    margin: 0 0 14px;
+    color: $text-dark;
+  }
 
-        &:hover {
-          opacity: 0.9;
-          transform: translateY(-1px);
-        }
+  &__footer {
+    margin-top: 20px;
+    padding-top: 16px;
+    border-top: 1px solid $border-color;
+  }
+}
 
-        &:active {
-          transform: translateY(0);
-        }
-      }
+.vz-step-guide {
+  margin: 0 0 18px;
+  padding-left: 20px;
+  font-size: 0.87rem;
+  color: #374151;
+  line-height: 1.55;
+
+  li {
+    margin-bottom: 10px;
+  }
+}
+
+.vz-select-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+// =========================================================================
+// INTERACTIVE CANVAS STAGE, CORNER PINS & SPLIT SLIDER
+// =========================================================================
+.vz-canvas-stage {
+  position: relative;
+  width: 100%;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #1a1a1a;
+  user-select: none;
+  touch-action: none;
+
+  &.is-select-mode {
+    cursor: crosshair;
+  }
+
+  &.is-dragging-pin {
+    cursor: grabbing;
+  }
+}
+
+.vz-canvas {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.vz-split-before-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.vz-split-divider {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: $gold;
+  transform: translateX(-50%);
+  z-index: 4;
+  cursor: ew-resize;
+  box-shadow: 0 0 12px rgba(0, 0, 0, 0.65);
+
+  .vz-split-handle {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: $gold;
+    color: $dark;
+    border: 3px solid $white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.95rem;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
+  }
+}
+
+.vz-compare-tag {
+  position: absolute;
+  top: 14px;
+  z-index: 5;
+  background: rgba($dark, 0.8);
+  color: $white;
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 5px 12px;
+  border-radius: 999px;
+  pointer-events: none;
+
+  &--before {
+    left: 14px;
+  }
+  &--after {
+    right: 14px;
+    background: rgba($gold, 0.95);
+    color: $dark;
+  }
+}
+
+.vz-select-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.vz-select-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+
+  .vz-select-line {
+    fill: none;
+    stroke: $gold;
+    stroke-width: 0.6;
+    stroke-dasharray: 1.5 1;
+  }
+
+  .vz-select-poly {
+    stroke-width: 0.65;
+    transition: fill 0.2s ease, stroke 0.2s ease;
+
+    &.is-valid {
+      fill: rgba($gold, 0.26);
+      stroke: $gold;
+    }
+
+    &.is-invalid {
+      fill: rgba($danger, 0.24);
+      stroke: $danger;
+    }
+  }
+}
+
+.vz-corner-pin {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: $gold;
+  color: $dark;
+  border: 3px solid $white;
+  font-weight: 800;
+  font-size: 0.86rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: grab;
+  pointer-events: auto;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.45);
+  transition: transform 0.15s ease, background-color 0.15s ease;
+  touch-action: none;
+  padding: 0;
+
+  &:hover {
+    transform: translate(-50%, -50%) scale(1.12);
+  }
+
+  &.is-dragging {
+    cursor: grabbing;
+    transform: translate(-50%, -50%) scale(1.18);
+    background: $gold-hover;
+  }
+
+  &.is-invalid {
+    background: $danger;
+    color: $white;
+  }
+}
+
+.vz-select-hint {
+  position: absolute;
+  bottom: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba($dark, 0.88);
+  color: $white;
+  font-size: 0.82rem;
+  padding: 7px 16px;
+  border-radius: 999px;
+  white-space: nowrap;
+  border: 1px solid rgba($gold, 0.5);
+
+  strong {
+    color: $gold;
+  }
+}
+
+.vz-canvas-loader {
+  position: absolute;
+  inset: 0;
+  background: rgba($dark, 0.45);
+  backdrop-filter: blur(2px);
+  z-index: 6;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  color: $white;
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+.vz-spinner {
+  width: 32px;
+  height: 32px;
+  border: 3px solid rgba($white, 0.25);
+  border-top-color: $gold;
+  border-radius: 50%;
+  animation: vzSpin 0.7s linear infinite;
+}
+
+@keyframes vzSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.vz-canvas-error {
+  position: absolute;
+  bottom: 14px;
+  left: 14px;
+  right: 14px;
+  z-index: 7;
+  background: #991b1b;
+  color: $white;
+  font-size: 0.84rem;
+  padding: 10px 14px;
+  border-radius: 10px;
+}
+
+// =========================================================================
+// STEP 3: STUDIO LAYOUT, PATTERN CONTROLS & CATALOGUE SIDEBAR
+// =========================================================================
+.vz-studio-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.7fr) minmax(320px, 1fr);
+  gap: 22px;
+  align-items: start;
+
+  @media (max-width: 992px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.vz-studio-main {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.vz-preview-card {
+  background: $white;
+  border: 1px solid $border-color;
+  border-radius: 16px;
+  padding: 12px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.04);
+}
+
+.vz-preview-caption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 10px 6px 2px;
+  font-size: 0.84rem;
+  color: $text-muted;
+
+  strong {
+    color: $text-dark;
+  }
+
+  &__hint {
+    color: #9b7722;
+    font-weight: 600;
+  }
+}
+
+.vz-controls-card {
+  background: $white;
+  border: 1px solid $border-color;
+  border-radius: 16px;
+  padding: 18px 20px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.03);
+
+  &__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+
+  &__title {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+
+    svg {
+      color: $gold;
+    }
+
+    h3 {
+      margin: 0;
+      font-size: 1rem;
+      font-weight: 700;
+      color: $text-dark;
+    }
+  }
+}
+
+.vz-link-reset {
+  background: none;
+  border: none;
+  color: $text-muted;
+  font-size: 0.82rem;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  padding: 4px 8px;
+  border-radius: 6px;
+
+  &:hover {
+    color: $dark;
+    background: #f3f4f6;
+  }
+}
+
+.vz-sliders-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px 22px;
+
+  @media (max-width: 600px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.vz-slider-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+
+  input[type="range"] {
+    width: 100%;
+    accent-color: $gold;
+    cursor: pointer;
+  }
+}
+
+.vz-slider-label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.82rem;
+
+  label {
+    font-weight: 600;
+    color: $text-dark;
+  }
+
+  span {
+    color: $text-muted;
+    font-weight: 600;
+  }
+}
+
+.vz-slider-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.vz-nudge-btn {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 1px solid #d1d5db;
+  background: $white;
+  color: $text-dark;
+  font-weight: 700;
+  font-size: 1rem;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+
+  &:hover {
+    border-color: $gold;
+    background: rgba($gold, 0.12);
+  }
+}
+
+// =========================================================================
+// RIGHT SIDEBAR: SELECTED PRODUCT + CATALOGUE PICKER
+// =========================================================================
+.vz-studio-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.vz-product-box {
+  background: $white;
+  border: 1px solid $border-color;
+  border-radius: 16px;
+  padding: 18px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
+
+  &--empty {
+    text-align: center;
+    color: $text-muted;
+    font-size: 0.9rem;
+  }
+
+  &__top {
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+    margin-bottom: 14px;
+  }
+
+  &__img {
+    width: 78px;
+    height: 78px;
+    border-radius: 12px;
+    object-fit: cover;
+    border: 1px solid $border-color;
+    flex-shrink: 0;
+  }
+
+  &__meta {
+    min-width: 0;
+
+    h4 {
+      font-size: 1rem;
+      font-weight: 700;
+      margin: 2px 0 4px;
+      color: $text-dark;
+      line-height: 1.3;
+    }
+  }
+
+  &__cat {
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: #9b7722;
+  }
+
+  &__price {
+    font-size: 1.15rem;
+    font-weight: 800;
+    color: $success;
+
+    small {
+      font-size: 0.76rem;
+      font-weight: 500;
+      color: $text-muted;
+    }
+  }
+
+  &__spec {
+    display: block;
+    font-size: 0.75rem;
+    color: $text-muted;
+    margin-top: 2px;
+  }
+
+  &__actions {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  &__sub-actions {
+    display: grid;
+    grid-template-columns: 1.25fr 1fr;
+    gap: 8px;
+  }
+}
+
+.vz-cart-added-link {
+  background: #ecfdf5;
+  color: #065f46;
+  font-size: 0.8rem;
+  padding: 8px 12px;
+  border-radius: 10px;
+  text-align: center;
+
+  a {
+    color: #065f46;
+    font-weight: 700;
+    text-decoration: underline;
+  }
+}
+
+.vz-catalogue-panel {
+  background: $white;
+  border: 1px solid $border-color;
+  border-radius: 16px;
+  padding: 18px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
+
+  &__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+
+    h3 {
+      margin: 0;
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: $text-dark;
+    }
+
+    span {
+      font-size: 0.78rem;
+      color: $text-muted;
+      font-weight: 600;
+    }
+  }
+}
+
+.vz-picker {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+
+  &__search {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: #f3f4f6;
+    border: 1px solid transparent;
+    border-radius: 999px;
+    padding: 7px 14px;
+
+    &:focus-within {
+      border-color: $gold;
+      background: $white;
+    }
+
+    svg {
+      color: $text-muted;
+      font-size: 0.85rem;
+    }
+
+    input {
+      flex: 1;
+      border: none;
+      background: transparent;
+      outline: none;
+      font-size: 0.85rem;
+      color: $text-dark;
+      min-width: 0;
+    }
+  }
+
+  &__search-clear {
+    border: none;
+    background: none;
+    color: $text-muted;
+    cursor: pointer;
+    padding: 0;
+    display: inline-flex;
+  }
+
+  &__cats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  &__loading {
+    text-align: center;
+    padding: 24px 0;
+    font-size: 0.88rem;
+    color: $text-muted;
+  }
+}
+
+.vz-cat-pill {
+  border: 1px solid $border-color;
+  background: $white;
+  color: #374151;
+  font-size: 0.76rem;
+  font-weight: 600;
+  padding: 5px 11px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 0.18s ease;
+
+  &:hover {
+    border-color: $gold;
+  }
+
+  &.active {
+    background: $dark;
+    border-color: $dark;
+    color: $gold;
+  }
+}
+
+.vz-compare-tray {
+  background: #fdfbf6;
+  border: 1px solid rgba($gold, 0.4);
+  border-radius: 12px;
+  padding: 10px;
+
+  &__head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+
+    span {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: $text-dark;
+    }
+
+    small {
+      font-size: 0.7rem;
+      color: $text-muted;
+    }
+  }
+
+  &__items {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+}
+
+.vz-compare-chip {
+  display: inline-flex;
+  align-items: center;
+  background: $white;
+  border: 1.5px solid $border-color;
+  border-radius: 999px;
+  overflow: hidden;
+
+  &.active {
+    border-color: $gold;
+    background: rgba($gold, 0.14);
+  }
+
+  &__select {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    border: none;
+    background: transparent;
+    padding: 3px 6px 3px 4px;
+    cursor: pointer;
+    font-size: 0.74rem;
+    font-weight: 600;
+    color: $text-dark;
+
+    img {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+
+    span {
+      max-width: 90px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+  }
+
+  &__remove {
+    border: none;
+    background: transparent;
+    color: $text-muted;
+    padding: 3px 7px 3px 2px;
+    cursor: pointer;
+    font-size: 0.68rem;
+    display: inline-flex;
+
+    &:hover {
+      color: $danger;
+    }
+  }
+}
+
+.vz-wp-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  max-height: 440px;
+  overflow-y: auto;
+  padding-right: 4px;
+
+  @media (max-width: 480px) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.vz-wp-card {
+  position: relative;
+  border: 2px solid $border-color;
+  border-radius: 10px;
+  overflow: hidden;
+  background: $white;
+  transition: all 0.18s ease;
+
+  &:hover {
+    border-color: rgba($gold, 0.7);
+  }
+
+  &.active {
+    border-color: $gold;
+    box-shadow: 0 0 0 2px rgba($gold, 0.25);
+  }
+
+  &__btn {
+    border: none;
+    background: none;
+    padding: 0;
+    width: 100%;
+    text-align: left;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+  }
+
+  &__thumb {
+    width: 100%;
+    height: 76px;
+    overflow: hidden;
+    background: #f3f4f6;
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+  }
+
+  &__info {
+    padding: 6px 7px 7px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  &__name {
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: $text-dark;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  &__price {
+    font-size: 0.7rem;
+    font-weight: 700;
+    color: #9b7722;
+  }
+
+  &__pin {
+    position: absolute;
+    top: 4px;
+    right: 4px;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    border: none;
+    background: rgba($dark, 0.72);
+    color: $white;
+    font-size: 0.68rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.15s ease;
+
+    &:hover,
+    &.pinned {
+      background: $gold;
+      color: $dark;
     }
   }
 }

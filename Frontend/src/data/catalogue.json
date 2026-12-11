@@ -25,7 +25,9 @@
     "is_featured": true,
     "is_on_offer": true,
     "rating": 4.8,
-    "reviews_count": 25
+    "reviews_count": 25,
+    "pattern_image": "/catalogue/patterns/beige-floral-1.jpg",
+    "panel_image": "/catalogue/panels/beige-floral-1.jpg"
   },
   {
     "id": 2,
@@ -53,7 +55,9 @@
     "is_featured": true,
     "is_on_offer": true,
     "rating": 4.9,
-    "reviews_count": 32
+    "reviews_count": 32,
+    "pattern_image": "/catalogue/patterns/beige-floral-2.jpg",
+    "panel_image": "/catalogue/panels/beige-floral-2.jpg"
   },
   {
     "id": 3,
@@ -81,7 +85,9 @@
     "is_featured": true,
     "is_on_offer": true,
     "rating": 5,
-    "reviews_count": 39
+    "reviews_count": 39,
+    "pattern_image": "/catalogue/patterns/beige-floral-3.jpg",
+    "panel_image": "/catalogue/panels/beige-floral-3.jpg"
   },
   {
     "id": 4,
@@ -109,7 +115,9 @@
     "is_featured": true,
     "is_on_offer": true,
     "rating": 4.7,
-    "reviews_count": 46
+    "reviews_count": 46,
+    "pattern_image": "/catalogue/patterns/beige-orange-floral-4.jpg",
+    "panel_image": "/catalogue/panels/beige-orange-floral-4.jpg"
   },
   {
     "id": 5,
@@ -137,7 +145,9 @@
     "is_featured": true,
     "is_on_offer": true,
     "rating": 4.8,
-    "reviews_count": 18
+    "reviews_count": 18,
+    "pattern_image": "/catalogue/patterns/beige-plain-5.jpg",
+    "panel_image": "/catalogue/panels/beige-plain-5.jpg"
   },
   {
     "id": 6,
@@ -165,7 +175,9 @@
     "is_featured": true,
     "is_on_offer": true,
     "rating": 4.9,
-    "reviews_count": 25
+    "reviews_count": 25,
+    "pattern_image": "/catalogue/patterns/beige-plain-textured-6.jpg",
+    "panel_image": "/catalogue/panels/beige-plain-textured-6.jpg"
   },
   {
     "id": 7,
@@ -193,7 +205,9 @@
     "is_featured": true,
     "is_on_offer": true,
     "rating": 5,
-    "reviews_count": 32
+    "reviews_count": 32,
+    "pattern_image": "/catalogue/patterns/beige-plain-textured-7.jpg",
+    "panel_image": "/catalogue/panels/beige-plain-textured-7.jpg"
   },
   {
     "id": 8,
@@ -221,7 +235,9 @@
     "is_featured": true,
     "is_on_offer": true,
     "rating": 4.7,
-    "reviews_count": 39
+    "reviews_count": 39,
+    "pattern_image": "/catalogue/patterns/beige-plain-textured-8.jpg",
+    "panel_image": "/catalogue/panels/beige-plain-textured-8.jpg"
   },
   {
     "id": 9,
@@ -249,7 +265,9 @@
     "is_featured": false,
     "is_on_offer": true,
     "rating": 4.8,
-    "reviews_count": 46
+    "reviews_count": 46,
+    "pattern_image": "/catalogue/patterns/beige-textured-9.jpg",
+    "panel_image": "/catalogue/panels/beige-textured-9.jpg"
   },
   {
     "id": 10,
@@ -277,7 +295,9 @@
     "is_featured": false,
     "is_on_offer": true,
     "rating": 4.9,
-    "reviews_count": 18
+    "reviews_count": 18,
+    "pattern_image": "/catalogue/patterns/black-white-floral-10.jpg",
+    "panel_image": "/catalogue/panels/black-white-floral-10.jpg"
   },
   {
     "id": 11,
@@ -305,7 +325,9 @@
     "is_featured": false,
     "is_on_offer": true,
     "rating": 5,
-    "reviews_count": 25
+    "reviews_count": 25,
+    "pattern_image": "/catalogue/patterns/black-white-floral-11.jpg",
+    "panel_image": "/catalogue/panels/black-white-floral-11.jpg"
   },
   {
     "id": 12,
@@ -333,7 +355,9 @@
     "is_featured": false,
     "is_on_offer": false,
     "rating": 4.7,
-    "reviews_count": 32
+    "reviews_count": 32,
+    "pattern_image": "/catalogue/patterns/black-white-floral-12.jpg",
+    "panel_image": "/catalogue/panels/black-white-floral-12.jpg"
   },
   {
     "id": 13,
@@ -361,7 +385,9 @@
     "is_featured": false,
     "is_on_offer": true,
     "rating": 4.8,
-    "reviews_count": 39
+    "reviews_count": 39,
+    "pattern_image": "/catalogue/patterns/black-plain-13.jpg",
+    "panel_image": "/catalogue/panels/black-plain-13.jpg"
   },
   {
     "id": 14,
@@ -389,7 +415,9 @@
     "is_featured": false,
     "is_on_offer": false,
     "rating": 4.9,
-    "reviews_count": 46
+    "reviews_count": 46,
+    "pattern_image": "/catalogue/patterns/black-textured-14.jpg",
+    "panel_image": "/catalogue/panels/black-textured-14.jpg"
   },
   {
     "id": 15,
@@ -417,7 +445,9 @@
     "is_featured": false,
     "is_on_offer": true,
     "rating": 5,
-    "reviews_count": 18
+    "reviews_count": 18,
+    "pattern_image": "/catalogue/patterns/blue-floral-15.jpg",
+    "panel_image": "/catalogue/panels/blue-floral-15.jpg"
   },
   {
     "id": 16,
@@ -445,7 +475,9 @@
     "is_featured": false,
     "is_on_offer": true,
     "rating": 4.7,
-    "reviews_count": 25
+    "reviews_count": 25,
+    "pattern_image": "/catalogue/patterns/blue-floral-16.jpg",
+    "panel_image": "/catalogue/panels/blue-floral-16.jpg"
   },
   {
     "id": 17,
@@ -473,7 +505,9 @@
     "is_featured": false,
     "is_on_offer": true,
     "rating": 4.8,
-    "reviews_count": 32
+    "reviews_count": 32,
+    "pattern_image": "/catalogue/patterns/blue-florals-17.jpg",
+    "panel_image": "/catalogue/panels/blue-florals-17.jpg"
   },
   {
     "id": 18,
@@ -501,7 +535,9 @@
     "is_featured": false,
     "is_on_offer": true,
     "rating": 4.9,
-    "reviews_count": 39
+    "reviews_count": 39,
+    "pattern_image": "/catalogue/patterns/blue-orange-floral-18.jpg",
+    "panel_image": "/catalogue/panels/blue-orange-floral-18.jpg"
   },
   {
     "id": 19,
@@ -529,7 +565,9 @@
     "is_featured": false,
     "is_on_offer": true,
     "rating": 5,
-    "reviews_count": 46
+    "reviews_count": 46,
+    "pattern_image": "/catalogue/patterns/blue-plain-19.jpg",
+    "panel_image": "/catalogue/panels/blue-plain-19.jpg"
   },
   {
     "id": 20,
@@ -557,7 +595,9 @@
     "is_featured": false,
     "is_on_offer": true,
     "rating": 4.7,
-    "reviews_count": 18
+    "reviews_count": 18,
+    "pattern_image": "/catalogue/patterns/blue-print-20.jpg",
+    "panel_image": "/catalogue/panels/blue-print-20.jpg"
   },
   {
     "id": 21,
@@ -585,7 +625,9 @@
     "is_featured": true,
     "is_on_offer": true,
     "rating": 4.8,
-    "reviews_count": 25
+    "reviews_count": 25,
+    "pattern_image": "/catalogue/patterns/blue--light-marble-21.jpg",
+    "panel_image": "/catalogue/panels/blue--light-marble-21.jpg"
   },
   {
     "id": 22,
@@ -613,7 +655,9 @@
     "is_featured": false,
     "is_on_offer": true,
     "rating": 4.9,
-    "reviews_count": 32
+    "reviews_count": 32,
+    "pattern_image": "/catalogue/patterns/brown-floral-22.jpg",
+    "panel_image": "/catalogue/panels/brown-floral-22.jpg"
   },
   {
     "id": 23,
@@ -641,7 +685,9 @@
     "is_featured": false,
     "is_on_offer": true,
     "rating": 5,
-    "reviews_count": 39
+    "reviews_count": 39,
+    "pattern_image": "/catalogue/patterns/brown-23.jpg",
+    "panel_image": "/catalogue/panels/brown-23.jpg"
   },
   {
     "id": 24,
@@ -669,7 +715,9 @@
     "is_featured": false,
     "is_on_offer": true,
     "rating": 4.7,
-    "reviews_count": 46
+    "reviews_count": 46,
+    "pattern_image": "/catalogue/patterns/brown-24.jpg",
+    "panel_image": "/catalogue/panels/brown-24.jpg"
   },
   {
     "id": 25,
@@ -697,7 +745,9 @@
     "is_featured": false,
     "is_on_offer": true,
     "rating": 4.8,
-    "reviews_count": 18
+    "reviews_count": 18,
+    "pattern_image": "/catalogue/patterns/gold-textured-25.jpg",
+    "panel_image": "/catalogue/panels/gold-textured-25.jpg"
   },
   {
     "id": 26,
@@ -725,7 +775,9 @@
     "is_featured": true,
     "is_on_offer": false,
     "rating": 4.9,
-    "reviews_count": 25
+    "reviews_count": 25,
+    "pattern_image": "/catalogue/patterns/gold-victorian-26.jpg",
+    "panel_image": "/catalogue/panels/gold-victorian-26.jpg"
   },
   {
     "id": 27,
@@ -753,7 +805,9 @@
     "is_featured": false,
     "is_on_offer": true,
     "rating": 5,
-    "reviews_count": 32
+    "reviews_count": 32,
+    "pattern_image": "/catalogue/patterns/green---textured-27.jpg",
+    "panel_image": "/catalogue/panels/green---textured-27.jpg"
   },
   {
     "id": 28,
@@ -781,7 +835,9 @@
     "is_featured": false,
     "is_on_offer": true,
     "rating": 4.7,
-    "reviews_count": 39
+    "reviews_count": 39,
+    "pattern_image": "/catalogue/patterns/green--light-textured-28.jpg",
+    "panel_image": "/catalogue/panels/green--light-textured-28.jpg"
   },
   {
     "id": 29,
@@ -809,7 +865,9 @@
     "is_featured": false,
     "is_on_offer": true,
     "rating": 4.8,
-    "reviews_count": 46
+    "reviews_count": 46,
+    "pattern_image": "/catalogue/patterns/green-floral-29.jpg",
+    "panel_image": "/catalogue/panels/green-floral-29.jpg"
   },
   {
     "id": 30,
@@ -837,7 +895,9 @@
     "is_featured": false,
     "is_on_offer": true,
     "rating": 4.9,
-    "reviews_count": 18
+    "reviews_count": 18,
+    "pattern_image": "/catalogue/patterns/green-floral-30.jpg",
+    "panel_image": "/catalogue/panels/green-floral-30.jpg"
   },
   {
     "id": 31,
@@ -865,7 +925,9 @@
     "is_featured": false,
     "is_on_offer": true,
     "rating": 5,
-    "reviews_count": 25
+    "reviews_count": 25,
+    "pattern_image": "/catalogue/patterns/green-floral-31.jpg",
+    "panel_image": "/catalogue/panels/green-floral-31.jpg"
   },
   {
     "id": 32,
@@ -893,7 +955,9 @@
     "is_featured": false,
     "is_on_offer": true,
     "rating": 4.7,
-    "reviews_count": 32
+    "reviews_count": 32,
+    "pattern_image": "/catalogue/patterns/green-floral-32.jpg",
+    "panel_image": "/catalogue/panels/green-floral-32.jpg"
   },
   {
     "id": 33,
@@ -921,7 +985,9 @@
     "is_featured": false,
     "is_on_offer": true,
     "rating": 4.8,
-    "reviews_count": 39
+    "reviews_count": 39,
+    "pattern_image": "/catalogue/patterns/green-floral-33.jpg",
+    "panel_image": "/catalogue/panels/green-floral-33.jpg"
   },
   {
     "id": 34,
@@ -949,7 +1015,9 @@
     "is_featured": false,
     "is_on_offer": true,
     "rating": 4.9,
-    "reviews_count": 46
+    "reviews_count": 46,
+    "pattern_image": "/catalogue/patterns/green-textured-34.jpg",
+    "panel_image": "/catalogue/panels/green-textured-34.jpg"
   },
   {
     "id": 35,
@@ -977,7 +1045,9 @@
     "is_featured": false,
     "is_on_offer": true,
     "rating": 5,
-    "reviews_count": 18
+    "reviews_count": 18,
+    "pattern_image": "/catalogue/patterns/green-trees-floral-35.jpg",
+    "panel_image": "/catalogue/panels/green-trees-floral-35.jpg"
   },
   {
     "id": 36,
@@ -1005,7 +1075,9 @@
     "is_featured": false,
     "is_on_offer": true,
     "rating": 4.7,
-    "reviews_count": 25
+    "reviews_count": 25,
+    "pattern_image": "/catalogue/patterns/green--sage-plain-36.jpg",
+    "panel_image": "/catalogue/panels/green--sage-plain-36.jpg"
   },
   {
     "id": 37,
@@ -1033,7 +1105,9 @@
     "is_featured": false,
     "is_on_offer": false,
     "rating": 4.8,
-    "reviews_count": 32
+    "reviews_count": 32,
+    "pattern_image": "/catalogue/patterns/grey-blue-floral-37.jpg",
+    "panel_image": "/catalogue/panels/grey-blue-floral-37.jpg"
   },
   {
     "id": 38,
@@ -1061,7 +1135,9 @@
     "is_featured": false,
     "is_on_offer": true,
     "rating": 4.9,
-    "reviews_count": 39
+    "reviews_count": 39,
+    "pattern_image": "/catalogue/patterns/grey-floral-38.jpg",
+    "panel_image": "/catalogue/panels/grey-floral-38.jpg"
   },
   {
     "id": 39,
@@ -1089,7 +1165,9 @@
     "is_featured": false,
     "is_on_offer": true,
     "rating": 5,
-    "reviews_count": 46
+    "reviews_count": 46,
+    "pattern_image": "/catalogue/patterns/grey-floral-39.jpg",
+    "panel_image": "/catalogue/panels/grey-floral-39.jpg"
   },
   {
     "id": 40,
@@ -1117,7 +1195,9 @@
     "is_featured": false,
     "is_on_offer": true,
     "rating": 4.7,
-    "reviews_count": 18
+    "reviews_count": 18,
+    "pattern_image": "/catalogue/patterns/grey-floral-40.jpg",
+    "panel_image": "/catalogue/panels/grey-floral-40.jpg"
   },
   {
     "id": 41,
@@ -1145,7 +1225,9 @@
     "is_featured": true,
     "is_on_offer": true,
     "rating": 4.8,
-    "reviews_count": 25
+    "reviews_count": 25,
+    "pattern_image": "/catalogue/patterns/grey-marble-41.jpg",
+    "panel_image": "/catalogue/panels/grey-marble-41.jpg"
   },
   {
     "id": 42,
@@ -1173,7 +1255,9 @@
     "is_featured": false,
     "is_on_offer": true,
     "rating": 4.9,
-    "reviews_count": 32
+    "reviews_count": 32,
+    "pattern_image": "/catalogue/patterns/grey-textured-42.jpg",
+    "panel_image": "/catalogue/panels/grey-textured-42.jpg"
   },
   {
     "id": 43,
@@ -1201,7 +1285,9 @@
     "is_featured": false,
     "is_on_offer": true,
     "rating": 5,
-    "reviews_count": 39
+    "reviews_count": 39,
+    "pattern_image": "/catalogue/patterns/grey-textured-43.jpg",
+    "panel_image": "/catalogue/panels/grey-textured-43.jpg"
   },
   {
     "id": 44,
@@ -1229,7 +1315,9 @@
     "is_featured": false,
     "is_on_offer": true,
     "rating": 4.7,
-    "reviews_count": 46
+    "reviews_count": 46,
+    "pattern_image": "/catalogue/patterns/grey--blue-floral-44.jpg",
+    "panel_image": "/catalogue/panels/grey--blue-floral-44.jpg"
   },
   {
     "id": 45,
@@ -1257,7 +1345,9 @@
     "is_featured": true,
     "is_on_offer": true,
     "rating": 4.8,
-    "reviews_count": 18
+    "reviews_count": 18,
+    "pattern_image": "/catalogue/patterns/grey--dark-marble-45.jpg",
+    "panel_image": "/catalogue/panels/grey--dark-marble-45.jpg"
   },
   {
     "id": 46,
@@ -1285,7 +1375,9 @@
     "is_featured": false,
     "is_on_offer": true,
     "rating": 4.9,
-    "reviews_count": 25
+    "reviews_count": 25,
+    "pattern_image": "/catalogue/patterns/grey--light-textured-46.jpg",
+    "panel_image": "/catalogue/panels/grey--light-textured-46.jpg"
   },
   {
     "id": 47,
@@ -1313,7 +1405,9 @@
     "is_featured": true,
     "is_on_offer": true,
     "rating": 5,
-    "reviews_count": 32
+    "reviews_count": 32,
+    "pattern_image": "/catalogue/patterns/grey--marble-47.jpg",
+    "panel_image": "/catalogue/panels/grey--marble-47.jpg"
   },
   {
     "id": 48,
@@ -1341,7 +1435,9 @@
     "is_featured": false,
     "is_on_offer": false,
     "rating": 4.7,
-    "reviews_count": 39
+    "reviews_count": 39,
+    "pattern_image": "/catalogue/patterns/off-white-floral-48.jpg",
+    "panel_image": "/catalogue/panels/off-white-floral-48.jpg"
   },
   {
     "id": 49,
@@ -1369,7 +1465,9 @@
     "is_featured": false,
     "is_on_offer": true,
     "rating": 4.8,
-    "reviews_count": 46
+    "reviews_count": 46,
+    "pattern_image": "/catalogue/patterns/orange-floral-49.jpg",
+    "panel_image": "/catalogue/panels/orange-floral-49.jpg"
   },
   {
     "id": 50,
@@ -1397,6 +1495,8 @@
     "is_featured": false,
     "is_on_offer": true,
     "rating": 4.9,
-    "reviews_count": 18
+    "reviews_count": 18,
+    "pattern_image": "/catalogue/patterns/orange-plain-50.jpg",
+    "panel_image": "/catalogue/panels/orange-plain-50.jpg"
   }
 ]

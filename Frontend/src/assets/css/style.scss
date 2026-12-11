@@ -692,9 +692,14 @@ $purewear-font: 'Poppins', 'Inter', sans-serif;
       align-items: center;
       justify-content: center;
       text-decoration: none;
+      background: transparent;
+      border: none;
+      padding: 0;
+      cursor: pointer;
       transition: color 0.2s ease;
 
-      &:hover {
+      &:hover,
+      &.active {
         color: $purewear-gold;
       }
     }
@@ -734,6 +739,85 @@ $purewear-font: 'Poppins', 'Inter', sans-serif;
 
       &:hover {
         color: $purewear-gold;
+      }
+    }
+  }
+
+  // Collapsible Navbar Search Bar
+  .purewear-search-bar {
+    background-color: #1c1c1c;
+    border-top: 1px solid rgba($purewear-gold, 0.2);
+    padding: 12px 24px;
+
+    .purewear-search-form {
+      max-width: 720px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background-color: $purewear-dark-bar;
+      border: 1px solid rgba($purewear-gold, 0.45);
+      border-radius: 30px;
+      padding: 6px 8px 6px 16px;
+    }
+
+    .purewear-search-form-icon {
+      color: $purewear-gold;
+      font-size: 0.95rem;
+      flex-shrink: 0;
+    }
+
+    .purewear-search-input {
+      flex: 1;
+      min-width: 0;
+      background: transparent;
+      border: none;
+      outline: none;
+      color: $purewear-white;
+      font-family: $purewear-font;
+      font-size: 0.95rem;
+
+      &::placeholder {
+        color: rgba($purewear-white, 0.55);
+      }
+    }
+
+    .purewear-search-submit {
+      background-color: $purewear-gold;
+      color: #111111;
+      border: none;
+      border-radius: 24px;
+      padding: 7px 18px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 0.2s ease;
+
+      &:hover {
+        background-color: $purewear-gold-hover;
+      }
+    }
+
+    .purewear-search-close {
+      background: transparent;
+      border: none;
+      color: rgba($purewear-white, 0.7);
+      font-size: 1rem;
+      padding: 4px 8px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+
+      &:hover {
+        color: $purewear-white;
+      }
+    }
+
+    @media (max-width: 576px) {
+      padding: 10px 14px;
+
+      .purewear-search-submit {
+        padding: 6px 14px;
       }
     }
   }
@@ -822,25 +906,41 @@ $purewear-font: 'Poppins', 'Inter', sans-serif;
   width: 100%;
   height: calc(100vh - 105px);
   min-height: 520px;
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
+  overflow: hidden;
   display: flex;
   align-items: center;
+
+  .purewear-hero-bg {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    right: 0;
+    width: 134%;
+    background-size: cover;
+    background-position: right 35%;
+    background-repeat: no-repeat;
+    z-index: 0;
+
+    @media (max-width: 768px) {
+      width: 134%;
+      background-position: right center;
+    }
+  }
 
   .purewear-hero-overlay {
     position: absolute;
     inset: 0;
     background: linear-gradient(
       to right,
-      rgba(0, 0, 0, 0.05) 0%,
-      rgba(0, 0, 0, 0.18) 45%,
-      rgba(0, 0, 0, 0.65) 100%
+      rgba(0, 0, 0, 0) 0%,
+      rgba(0, 0, 0, 0.08) 32%,
+      rgba(0, 0, 0, 0.5) 62%,
+      rgba(0, 0, 0, 0.78) 100%
     );
     z-index: 1;
 
     @media (max-width: 768px) {
-      background: rgba(0, 0, 0, 0.45);
+      background: rgba(0, 0, 0, 0.52);
     }
   }
 
@@ -861,7 +961,7 @@ $purewear-font: 'Poppins', 'Inter', sans-serif;
   }
 
   .purewear-hero-content {
-    max-width: 580px;
+    max-width: 620px;
     text-align: right; // Right aligned headline
     color: $purewear-white;
 
@@ -906,13 +1006,35 @@ $purewear-font: 'Poppins', 'Inter', sans-serif;
       }
     }
 
+    .purewear-hero-actions {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 14px;
+      flex-wrap: wrap;
+
+      @media (max-width: 768px) {
+        justify-content: center;
+      }
+
+      @media (max-width: 576px) {
+        flex-direction: column;
+        align-items: stretch;
+        max-width: 280px;
+        margin: 0 auto;
+      }
+    }
+
     .purewear-hero-btn {
-      display: inline-block;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
       background-color: $purewear-gold;
       color: #111111;
       font-weight: 700;
       font-size: 1.05rem;
-      padding: 14px 44px;
+      padding: 14px 40px;
+      border: 2px solid $purewear-gold;
       border-radius: 30px;
       text-decoration: none;
       letter-spacing: 0.03em;
@@ -921,9 +1043,34 @@ $purewear-font: 'Poppins', 'Inter', sans-serif;
 
       &:hover {
         background-color: $purewear-gold-hover;
+        border-color: $purewear-gold-hover;
         color: #000000;
         transform: translateY(-2px);
         box-shadow: 0 6px 20px rgba($purewear-gold, 0.6);
+      }
+    }
+
+    .purewear-hero-btn-outline {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background-color: rgba(0, 0, 0, 0.22);
+      color: $purewear-white;
+      font-weight: 600;
+      font-size: 1.05rem;
+      padding: 14px 32px;
+      border: 2px solid $purewear-white;
+      border-radius: 30px;
+      text-decoration: none;
+      letter-spacing: 0.03em;
+      backdrop-filter: blur(4px);
+      transition: all 0.25s ease;
+
+      &:hover {
+        background-color: $purewear-white;
+        color: #111111;
+        transform: translateY(-2px);
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
       }
     }
   }

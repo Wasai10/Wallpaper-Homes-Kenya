@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import Navbar from '../components/layout/Navbar';
 import { useCart } from '../context/CartContext';
 import { api, FALLBACK_WALLPAPERS } from '../services/api';
@@ -15,9 +15,17 @@ const LABOUR_COST_PER_ROLL = 700; // KSh per roll professional installation
 export default function Calculator() {
   const { addToCart } = useCart();
   const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
+  const requestedProductSlug = searchParams.get('product');
 
   const [products, setProducts] = useState(FALLBACK_WALLPAPERS);
-  const [selectedProduct, setSelectedProduct] = useState(FALLBACK_WALLPAPERS[0]);
+  const [selectedProduct, setSelectedProduct] = useState(() => {
+    if (requestedProductSlug) {
+      const match = FALLBACK_WALLPAPERS.find((p) => p.slug === requestedProductSlug);
+      if (match) return match;
+    }
+    return FALLBACK_WALLPAPERS[0];
+  });
 
   // Wall measurements state - allows multi-wall projects (e.g. 4 room walls)
   const [walls, setWalls] = useState([
@@ -45,10 +53,13 @@ export default function Calculator() {
     api.getProducts().then((res) => {
       if (res && res.length > 0) {
         setProducts(res);
-        setSelectedProduct(res[0]);
+        const matched = requestedProductSlug
+          ? res.find((p) => p.slug === requestedProductSlug)
+          : null;
+        setSelectedProduct(matched || res[0]);
       }
     });
-  }, []);
+  }, [requestedProductSlug]);
 
   // Calculation Math
   const totalGrossWallArea = walls.reduce((sum, w) => sum + (Number(w.width || 0) * Number(w.height || 0)), 0);

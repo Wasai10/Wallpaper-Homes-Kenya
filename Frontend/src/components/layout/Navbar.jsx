@@ -1,6 +1,6 @@
-import React, { useState } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
-import { FaFeatherAlt, FaLayerGroup, FaUser, FaShoppingCart, FaBars, FaTimes, FaEye, FaCalculator, FaChevronDown, FaSpa, FaGem, FaMapMarkerAlt } from 'react-icons/fa';
+import { FaFeatherAlt, FaLayerGroup, FaUser, FaShoppingCart, FaBars, FaTimes, FaEye, FaCalculator, FaChevronDown, FaSpa, FaGem, FaMapMarkerAlt, FaSearch } from 'react-icons/fa';
 import { HiSparkles } from 'react-icons/hi2';
 import logo from '../../assets/Images/Logo white.png';
 import { useCart } from '../../context/CartContext';
@@ -10,8 +10,17 @@ const Navbar = () => {
   const [menuOpen, setMenuOpen] = useState(false);
   const [dropdownOpen, setDropdownOpen] = useState(false);
   const [dropdownHover, setDropdownHover] = useState(false);
+  const [searchOpen, setSearchOpen] = useState(false);
+  const [searchQuery, setSearchQuery] = useState('');
+  const searchInputRef = useRef(null);
   const location = useLocation();
   const navigate = useNavigate();
+
+  useEffect(() => {
+    if (searchOpen && searchInputRef.current) {
+      searchInputRef.current.focus();
+    }
+  }, [searchOpen]);
 
   // Read live cart and auth states if available, with safe fallbacks
   let totalItems = 1;
@@ -40,6 +49,22 @@ const Navbar = () => {
     setMenuOpen(false);
     setDropdownOpen(false);
     setDropdownHover(false);
+    setSearchOpen(false);
+  };
+
+  const handleSearchToggle = () => {
+    setSearchOpen((prev) => !prev);
+    setMenuOpen(false);
+    setDropdownOpen(false);
+  };
+
+  const handleSearchSubmit = (e) => {
+    e.preventDefault();
+    const trimmed = searchQuery.trim();
+    if (trimmed) {
+      navigate(`/shop?search=${encodeURIComponent(trimmed)}`);
+      setSearchOpen(false);
+    }
   };
 
   const handleMapClick = (e) => {
@@ -223,17 +248,17 @@ const Navbar = () => {
             </ul>
           </div>
 
-          {/* Far Right: Map, User & Cart Icons */}
+          {/* Far Right: Search, User & Cart Icons */}
           <div className="purewear-nav-actions">
             <button
               type="button"
-              className="purewear-action-icon purewear-map-btn"
-              onClick={handleMapClick}
-              title="Showroom Location & Map"
-              aria-label="Showroom Location & Map"
-              style={{ background: 'none', border: 'none', padding: 0, cursor: 'pointer' }}
+              className={`purewear-action-icon purewear-search-btn ${searchOpen ? 'active' : ''}`}
+              onClick={handleSearchToggle}
+              title="Search Wallpapers"
+              aria-label="Search Wallpapers"
+              aria-expanded={searchOpen}
             >
-              <FaMapMarkerAlt />
+              <FaSearch />
             </button>
 
             <Link to={userTarget} className="purewear-action-icon" aria-label="User Account" onClick={closeMenu}>
@@ -255,6 +280,35 @@ const Navbar = () => {
             </button>
           </div>
         </div>
+
+        {/* Collapsible Search Bar */}
+        {searchOpen && (
+          <div className="purewear-search-bar">
+            <form className="purewear-search-form" onSubmit={handleSearchSubmit}>
+              <FaSearch className="purewear-search-form-icon" />
+              <input
+                ref={searchInputRef}
+                type="search"
+                className="purewear-search-input"
+                placeholder="Search wallpapers (e.g. Floral, Marble, Gold, Beige)..."
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                aria-label="Search wallpapers"
+              />
+              <button type="submit" className="purewear-search-submit">
+                Search
+              </button>
+              <button
+                type="button"
+                className="purewear-search-close"
+                onClick={() => setSearchOpen(false)}
+                aria-label="Close search"
+              >
+                <FaTimes />
+              </button>
+            </form>
+          </div>
+        )}
       </nav>
     </header>
   );

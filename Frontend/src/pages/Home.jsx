@@ -24,10 +24,12 @@ const Home = () => {
       <Navbar />
 
       {/* 3. HERO SECTION */}
-      <section
-        className="purewear-hero"
-        style={{ backgroundImage: `url(${banner})` }}
-      >
+      <section className="purewear-hero">
+        <div
+          className="purewear-hero-bg"
+          style={{ backgroundImage: `url(${banner})` }}
+          aria-hidden="true"
+        ></div>
         <div className="purewear-hero-overlay"></div>
 
         <div className="purewear-hero-container">
@@ -41,9 +43,14 @@ const Home = () => {
               Unique, Beautiful, Quality Wallpapers
             </p>
 
-            <Link to="/shop" className="purewear-hero-btn">
-              Shop Now
-            </Link>
+            <div className="purewear-hero-actions">
+              <Link to="/shop" className="purewear-hero-btn">
+                Shop Now
+              </Link>
+              <Link to="/visualizer" className="purewear-hero-btn-outline">
+                Try It On Your Wall
+              </Link>
+            </div>
           </div>
         </div>
       </section>
